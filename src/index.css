@@ -852,13 +852,14 @@
 
 /* Digital rounded finish (reference print) */
 .compact-sidebar { border-radius: 32px; }
-.home-header { border-radius: 34px; padding: 22px 28px; }
+.home-header { border-radius: 34px; padding: 22px 28px; container-type: inline-size; }
 .home-panel { border-radius: 34px; padding: 26px; }
 .home-today-intro { border-radius: 28px; }
 .home-logo { width: 62px; height: 62px; border: 4px solid hsl(var(--editorial-surface)); background: linear-gradient(135deg, hsl(var(--editorial-rose-soft)), hsl(var(--accent))); }
-.home-greeting { font-size: 40px; }
-.home-clock { font-size: 44px; }
-.home-date { font-size: 10px; letter-spacing: 0.2em; font-weight: 700; }
+.home-greeting { font-size: clamp(19px, 4.2cqi, 34px); overflow-wrap: normal; }
+.home-greeting .title-accent { white-space: nowrap; }
+.home-clock { font-size: clamp(18px, 3.6cqi, 40px); }
+.home-date { font-size: 9px; letter-spacing: 0.14em; font-weight: 700; }
 .home-icon-button { width: 44px; height: 44px; border: 0; background: hsl(var(--accent) / 0.55); color: hsl(var(--editorial-ink)); }
 .home-icon-button:hover { transform: translateY(-1px); background: hsl(var(--accent) / 0.8); }
 .home-phrase-strip { min-height: 54px; padding: 8px 18px 8px 10px; }
