@@ -157,7 +157,7 @@ export default function LoginPage() {
                 ...pos,
                 maxWidth: pos.maxW,
                 color: C.rose,
-                fontFamily: "'Georgia', serif",
+                fontFamily: "var(--font-display)",
                 animationDelay: delays[i],
               }}
             >
@@ -175,7 +175,7 @@ export default function LoginPage() {
             className="text-[22px] md:text-[26px] leading-tight"
             style={{
               color: C.ink,
-              fontFamily: "'Georgia', serif",
+              fontFamily: "var(--font-display)",
               fontWeight: 400,
             }}
           >
@@ -184,7 +184,7 @@ export default function LoginPage() {
           </h1>
           <p
             className="mt-2 text-sm italic"
-            style={{ color: C.inkDim, fontFamily: "'Georgia', serif" }}
+            style={{ color: C.inkDim, fontFamily: "var(--font-display)" }}
           >
             Pronta para viver mais um dia intencional?
           </p>
@@ -197,7 +197,7 @@ export default function LoginPage() {
             className="text-xs italic animate-fade-in"
             style={{
               color: C.inkFaint,
-              fontFamily: "'Georgia', serif",
+              fontFamily: "var(--font-display)",
               letterSpacing: "0.02em",
             }}
           >
@@ -351,7 +351,7 @@ export default function LoginPage() {
         {/* Bottom quote */}
         <p
           className="mt-8 text-center text-[11px] max-w-xs"
-          style={{ color: C.inkFaint, fontFamily: "'Georgia', serif" }}
+          style={{ color: C.inkFaint, fontFamily: "var(--font-display)" }}
         >
           "A única competição de uma mulher de elite é com a versão que ela era ontem."
         </p>

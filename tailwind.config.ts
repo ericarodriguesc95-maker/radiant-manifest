@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Playfair Display", "serif"],
-        body: ["Raleway", "sans-serif"],
+        display: ["Instrument Serif", "Georgia", "serif"],
+        body: ["Mulish", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

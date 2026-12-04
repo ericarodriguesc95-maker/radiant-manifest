@@ -34,7 +34,7 @@ export default function AppLayout() {
 
   return (
     <>
-      <div className={cn("app-shell", isDesktop ? sidebarCollapsed ? "app-shell-site pl-[72px]" : "app-shell-site pl-[248px]" : "app-shell-mobile pb-24")}>
+      <div className={cn("app-shell", isDesktop ? sidebarCollapsed ? "app-shell-site pl-[88px]" : "app-shell-site pl-[264px]" : "app-shell-mobile pb-24")}>
         <div className={cn("flex justify-end px-4 pt-2 pb-0", isDesktop ? "mx-auto max-w-5xl px-4 pt-2" : "mx-auto max-w-2xl")}>
           <ViewModeToggle />
         </div>

@@ -166,7 +166,7 @@ const HomePage = () => {
             <div className="home-panel-heading">
               <div>
                 <p className="eyebrow">Seu foco</p>
-                <h2>Para hoje</h2>
+                <h2>Para <span className="title-accent">hoje</span></h2>
               </div>
               <span className="home-panel-badge">{now.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}</span>
             </div>
@@ -201,7 +201,7 @@ const HomePage = () => {
             <div className="home-panel-heading">
               <div>
                 <p className="eyebrow">Constância</p>
-                <h2>Hábitos</h2>
+                <h2>Hábit<span className="title-accent">os</span></h2>
               </div>
               <span className="home-panel-badge">Seu ritmo</span>
             </div>
@@ -220,7 +220,7 @@ const HomePage = () => {
             <div className="home-panel-heading">
               <div>
                 <p className="eyebrow">Seus rituais</p>
-                <h2>Minha semana</h2>
+                <h2>Minha <span className="title-accent">semana</span></h2>
               </div>
               <span className="home-panel-badge">Do dia a dia</span>
             </div>
@@ -255,7 +255,7 @@ const HomePage = () => {
             <div className="home-panel-heading">
               <div>
                 <p className="eyebrow">Sua evolução</p>
-                <h2>Resumo</h2>
+                <h2>Resu<span className="title-accent">mo</span></h2>
               </div>
               <Trophy className="h-4 w-4 text-primary" />
             </div>

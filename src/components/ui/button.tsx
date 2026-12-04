@@ -13,7 +13,7 @@ const buttonVariants = cva(
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
           "border border-foreground/15 bg-transparent text-foreground hover:border-primary/50 hover:bg-primary/5",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-[hsl(30_28%_89%)]",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-accent/45",
         ghost: "hover:bg-foreground/5 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         gold: "bg-primary text-primary-foreground hover:bg-[hsl(var(--brand-dark))] shadow-[0_10px_26px_-14px_hsl(var(--brand-dark)/0.9)] font-semibold",
