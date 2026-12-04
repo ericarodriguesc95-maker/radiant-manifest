@@ -10,7 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import StreakSidebarCard from "./StreakSidebarCard";
 import brandLogo from "@/assets/gloow-up-club-logo.png";
 
-const NAV_EMOJI: Record<string, string> = { "Início": "🎀", "Trilhas": "🦋", "Programas": "✨", "Agenda": "🌷", "Bíblia": "🕊️", "Finanças": "🪙", "Perfil": "💎", "Saúde": "🌿", "Comunidade": "👭", "Configurações": "🪻" };
+const NAV_EMOJI: Record<string, string> = { "Início": "🎀", "Trilhas": "🦋", "Programas": "✨", "Agenda": "🌷", "Bíblia": "🕊️", "Finanças": "🪙", "Perfil": "💎", "Saúde": "🌿", "Comunidade": "👭", "Configurações": "🪻", "Reprogramação": "🧠", "Diário": "📖", "Ritual do mês": "🕯️", "Evolução": "🏆", "Plano alimentar": "🥗", "Sono": "🌙", "Mente poderosa": "💫", "Figurinhas": "💌", "Guias": "🌸" };
 
 export default function DesktopSidebar() {
   const { pathname, search } = useLocation();

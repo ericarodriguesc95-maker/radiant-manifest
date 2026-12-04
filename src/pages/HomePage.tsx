@@ -39,7 +39,8 @@ const HomePage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const view = searchParams.get("view");
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const firstName = (profile?.display_name || "").trim().split(/\s+/)[0] || "";
 
   useEffect(() => {
     const clock = window.setInterval(() => setNow(new Date()), 30000);
@@ -117,11 +118,12 @@ const HomePage = () => {
       <header className="home-header">
         <div className="home-header-top">
           <div className="home-brand-block">
-            <img src={brandLogo} alt="Gloow Up Club" className="home-logo" />
+            {profile?.avatar_url ? <img src={profile.avatar_url} alt="Sua foto de perfil" className="home-logo object-cover" /> : <img src={brandLogo} alt="Gloow Up Club" className="home-logo" />}
             <div className="min-w-0">
               <p className="eyebrow">Gloow Up Club</p>
               <h1 aria-label="Home do Gloow Up Club — painel da membra" className="home-greeting">
-                {greeting()}, <span className="title-accent">extraordinárias</span>
+                {greeting()}{firstName ? `, ${firstName}` : ""}
+                <span className="title-accent block">extraordinária</span>
               </h1>
             </div>
           </div>
