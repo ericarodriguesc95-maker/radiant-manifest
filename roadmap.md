@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Update the initial star loading screen to current colors and fonts and verify entry on phone and desktop.
+- [x] Apply the club handwriting to all internal main tab titles and verify readable phone/desktop layouts.
 - [x] Restyle Agenda with the reference handwriting, a Google Calendar / Notion workspace, and prominent existing repetition and reminder controls.
 - [x] Verify signed-in event creation, repetition controls, month/list views, and phone/desktop layouts.
 - [ ] Connect each user's personal Google Calendar using the supported per-user connection flow and verify access. Blocked: Google client configuration was declined twice; no client is linked.

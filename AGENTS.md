@@ -1,4 +1,5 @@
 # Project rules
+- Use BrandedLoading for session loading and the initial splash, with shared typography and semantic colors. Why: public, login and protected entry points must share the current brand without changing authentication timing.
 - Keep future-self personal inputs in the user's profile and validate them with the shared future-self-details parser; key daily message caches by user and inputs, and persist minimization per user on the device. Why: messages must reflect the user's latest goals while staying private.
 - Send standard and checkpoint reminders through the minute scheduler using profile preferences and timezone; claim per-user delivery keys to prevent duplicates. Keep client initialization permission-safe and settings in NotificationSettingsCard. Why: edited times must apply with the app closed without duplicate local reminders.
 - Store generated Web Push signing keys only in the service-role-only scheduler configuration; expose only the public key through an authenticated RPC and renew mismatched device subscriptions. Why: private signing material stays inaccessible to users.

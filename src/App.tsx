@@ -7,7 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { ViewModeProvider } from "@/contexts/ViewModeContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import FourPointStar from "@/components/FourPointStar";
+import BrandedLoading from "@/components/BrandedLoading";
 import SplashScreen from "@/components/SplashScreen";
 import NewVersionBanner from "@/components/NewVersionBanner";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -67,7 +67,7 @@ const queryClient = new QueryClient();
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><FourPointStar size={40} animate="spin" className="text-gold" fill="hsl(43 72% 52%)" /></div>;
+  if (loading) return <BrandedLoading />;
   if (!user) return <Navigate to="/login" replace />;
   return <>{children}</>;
 }
@@ -82,14 +82,14 @@ function PremiumRoute({ children }: { children: React.ReactNode }) {
 
 function PublicRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><FourPointStar size={40} animate="spin" className="text-gold" fill="hsl(43 72% 52%)" /></div>;
+  if (loading) return <BrandedLoading />;
   if (user) return <Navigate to="/" replace />;
   return <>{children}</>;
 }
 
 function RootRoute() {
   const { user, loading } = useAuth();
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><FourPointStar size={40} animate="spin" className="text-gold" fill="hsl(43 72% 52%)" /></div>;
+  if (loading) return <BrandedLoading />;
   if (!user) return <LandingPage />;
   return (
     <SubscriptionGuard>

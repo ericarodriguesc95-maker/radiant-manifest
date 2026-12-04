@@ -587,6 +587,28 @@
 }
 
 /* Splash screen animations */
+.brand-loading-screen * { letter-spacing: 0; }
+.brand-loading-wordmark { font-family: var(--font-wordmark); font-size: 48px; line-height: 1.1; color: hsl(var(--primary)); }
+.brand-loading-screen .animate-star-spin { animation: star-spin 3s linear infinite; }
+.app-shell h1, .app-shell h1 span, .app-shell h1 em {
+  font-family: var(--font-wordmark);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.app-shell h1:not(.agenda-title):not(.home-greeting) {
+  font-size: 36px;
+  line-height: 1.12;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app-shell h1.flex { flex-wrap: wrap; }
+.app-shell h1.truncate { font-size: 28px; }
+@media (max-width: 639px) {
+  .app-shell h1:not(.agenda-title):not(.home-greeting) { font-size: 32px; }
+  .app-shell h1.truncate { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-loading-screen .animate-star-spin { animation: none; } }
 @keyframes splash-particle-float {
   0% { opacity: 0; transform: translateY(0) translateX(0); }
   20% { opacity: var(--drift, 0.5); }
