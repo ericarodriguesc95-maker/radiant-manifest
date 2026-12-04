@@ -415,7 +415,7 @@ export default function MonthlyCalendar() {
               {days.filter(day => getEventsForDay(day).length > 0).map(day => <div key={day} className="border-b last:border-b-0">
                 <div className="flex items-center gap-2 bg-muted/20 px-4 py-2 text-xs font-semibold"><span className="text-primary">{day}</span><span className="text-muted-foreground">{new Date(currentYear, currentMonth, day).toLocaleDateString("pt-BR", { weekday: "long", month: "long" })}</span></div>
                 {getEventsForDay(day).map(evt => <div key={evt.id} className="flex items-center gap-2 px-3 py-2">
-                  <Button size="icon" variant="ghost" aria-label={`${evt.is_completed ? "Reabrir" : "Concluir"} ${evt.title}`} onClick={() => toggleComplete(evt)} className={`h-8 w-8 shrink-0 ${evt.is_completed ? "agenda-completed" : ""}`}><Check className={`h-4 w-4 ${evt.is_completed ? "text-primary" : "text-muted-foreground"}`} /></Button>
+                  <Button size="icon" variant="ghost" aria-label={`${evt.is_completed ? "Reabrir" : "Concluir"} ${evt.title}`} onClick={() => toggleComplete(evt)} className={`h-8 w-8 shrink-0 ${evt.is_completed ? "agenda-complete-control" : "text-muted-foreground"}`}><Check className="h-4 w-4" /></Button>
                   <Button variant="ghost" className="h-auto min-w-0 flex-1 justify-start whitespace-normal rounded-md px-2 py-2 text-left" onClick={() => openEditEvent(evt)}>
                     <span className={`agenda-marker agenda-${normalizeCategory(evt.category)} h-2 w-2 shrink-0 rounded-full`} />
                     <span className="min-w-0 flex-1"><span className={`block break-words text-sm ${evt.is_completed ? "line-through text-muted-foreground" : ""}`}>{evt.title}</span><span className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">{CATEGORIES[normalizeCategory(evt.category)].label}{evt.start_time && <span>{formatTime(evt.start_time)}{evt.end_time && ` – ${formatTime(evt.end_time)}`}</span>}{evt.recurrence && evt.recurrence !== "none" && <Repeat className="h-3 w-3" />}{evt.reminder_minutes !== null && <Bell className="h-3 w-3" />}</span></span>
@@ -447,7 +447,7 @@ export default function MonthlyCalendar() {
                   <Button variant="ghost" size="icon" aria-label={`${evt.is_completed ? "Reabrir" : "Concluir"} ${evt.title}`}
                     onClick={() => toggleComplete(evt)}
                     className={`flex-shrink-0 rounded-full border-2 flex items-center justify-center transition-all ${
-                      evt.is_completed ? "bg-primary border-primary" : "border-muted-foreground/40 hover:border-primary"
+                      evt.is_completed ? "agenda-complete-control-filled" : "border-muted-foreground/40 hover:border-primary"
                     }`}
 
                   >

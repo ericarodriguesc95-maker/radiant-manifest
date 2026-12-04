@@ -771,6 +771,8 @@
 .agenda-outros { --agenda-tone: var(--agenda-outros); }
 .agenda-completed { --agenda-tone: var(--agenda-saude); }
 .agenda-completed .agenda-event-title { text-decoration: line-through; }
+.agenda-complete-control { color: hsl(var(--agenda-saude)); }
+.agenda-complete-control-filled { background: hsl(var(--agenda-saude)); border-color: hsl(var(--agenda-saude)); color: hsl(var(--primary-foreground)); }
 .agenda-day { min-height: 118px; border-radius: 0; }
 @media (max-width: 639px) { .agenda-day { min-height: 74px; } .agenda-month-title { font-size: 16px; } }
 .home-phrase-dots { display: flex; flex: 0 0 auto; gap: 4px; }

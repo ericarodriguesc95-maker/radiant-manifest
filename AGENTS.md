@@ -13,3 +13,4 @@
 - Prepare sticker PNG files before showing the iOS save dialog, and invoke native file sharing directly from its button; retain image and download fallbacks. Why: Safari sharing requires fresh user activation and must preserve transparent PNGs.
 - Serve the sales page as the uploaded static HTML in public/vendas.html, embedded full screen by LandingPage; edit links in its LINKS script. Why: keeps the user's designed page exactly as supplied.
 - Keep finance year options in finance-period and pass the selected year through existing queries and saves. Why: next-year planning stays separate from previous records without new storage rules.
+- Keep Agenda month/list views, category filters and automation presets in MonthlyCalendar over the existing calendar event data and recurrence rules. Why: visual planning controls must not duplicate events or change existing persistence.
