@@ -153,8 +153,17 @@ const HomePage = () => {
 
       <div className="home-phrase-strip" aria-label="Frases motivadoras">
         <span className="home-phrase-label"><Sparkles className="h-3 w-3" /> Para hoje</span>
-        <p key={currentQuote} className="home-quote-text">“{HOME_QUOTES[currentQuote]}”</p>
-        <span className="home-phrase-dots" aria-hidden="true"><i /><i /><i /></span>
+        <div className="home-marquee">
+          <div className="home-marquee-track">
+            {[0, 1].map((copy) => (
+              <span key={copy} className="home-marquee-group" aria-hidden={copy === 1 ? true : undefined}>
+                {HOME_QUOTES.map((q, i) => (
+                  <span key={i} className="home-marquee-item">“{q}”<span className="home-marquee-star" aria-hidden="true">✦</span></span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       {showUpdates && <AppUpdatesModal onClose={() => { setShowUpdates(false); setHasUnreadUpdates(false); }} />}
