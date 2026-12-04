@@ -1,7 +1,7 @@
 # Current tasks
-- [ ] Restyle Agenda with the reference handwriting, a Google Calendar / Notion workspace, and prominent existing repetition and reminder controls.
-- [ ] Verify signed-in event creation, repetition controls, month/list views, and phone/desktop layouts.
-- [ ] Connect each user's personal Google Calendar using the supported per-user connection flow and verify access.
+- [x] Restyle Agenda with the reference handwriting, a Google Calendar / Notion workspace, and prominent existing repetition and reminder controls.
+- [x] Verify signed-in event creation, repetition controls, month/list views, and phone/desktop layouts.
+- [ ] Connect each user's personal Google Calendar using the supported per-user connection flow and verify access. Blocked: Google client configuration was declined twice; no client is linked.
 - [x] Apply the supplied pink, beige and lilac dashboard design to the signed-in Home and all internal screens while preserving content and destinations.
 - [x] Restyle desktop and phone navigation to match the reference without changing routes or collapse behavior.
 - [x] Apply the new typography and palette to Login and keep the rotating and pulsing phrases.
