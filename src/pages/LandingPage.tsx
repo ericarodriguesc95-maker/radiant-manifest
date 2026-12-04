@@ -5,8 +5,8 @@ export default function LandingPage() {
   return (
     <>
       <Helmet>
-        <title>Gloow Up Club — seu dia organizado e seu story lindo, num app só</title>
-        <meta name="description" content="Fé, finanças, saúde e rotina num app só, com mais de 18.900 figurinhas para stories. R$ 27,90, acesso vitalício." />
+        <title>Gloow Up Club — o app do seu glow up feminino</title>
+        <meta name="description" content="Mente, corpo, finanças, fé e rotina em um só app. Desafios, diário e +1.000 figurinhas prontas. Pagamento único de R$ 27,90 com acesso vitalício. Entre no Club." />
         <link rel="canonical" href="https://www.gloowupclub.com/" />
       </Helmet>
       <iframe
