@@ -1,4 +1,7 @@
 # Current tasks
+- [ ] Restyle the signed-in Home to match the supplied warm cream and dusty-rose dashboard reference while preserving its content and destinations.
+- [ ] Apply the new Home palette to Login and keep the rotating and pulsing phrases.
+- [ ] Verify the Home and Login layouts on phone and desktop, including phrase animation.
 - [x] Include age and city in future-self personalization.
 - [x] Personalize future-self messages with basic user input and allow minimizing the Home message.
 - [x] Change Home greeting from rainha to extraordinárias.

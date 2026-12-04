@@ -1,6 +1,5 @@
-import AnimatedEmoji from "@/components/ui/animated-emoji";
 import { useState, useEffect, useCallback } from "react";
-import { Sparkles, Brain, ChevronRight, Bell, Settings, Shield, Trophy, Crown, Heart, Target, BookOpen, ClipboardCheck, Flame, MessageCircle, ThermometerSun } from "lucide-react";
+import { Sparkles, ChevronRight, Bell, Settings, Shield, Trophy, Crown, Heart, ClipboardCheck, MessageCircle, ThermometerSun } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import HomeTabViews from "@/components/HomeTabViews";
 import AffirmationCard from "@/components/AffirmationCard";
@@ -8,8 +7,6 @@ import DailyDevotional from "@/components/DailyDevotional";
 import NotificationsPanel from "@/components/NotificationsPanel";
 import DailyStreak from "@/components/DailyStreak";
 import PostConquista from "@/components/PostConquista";
-
-
 import StreakMedals from "@/components/StreakMedals";
 import AppUpdatesModal from "@/components/AppUpdatesModal";
 import ProgressPulseWidget from "@/components/ProgressPulseWidget";
@@ -21,6 +18,14 @@ import brandLogo from "@/assets/gloow-up-club-logo.png";
 import SectionHeading from "@/components/SectionHeading";
 
 const HABITS_COUNT = 6;
+const HOME_QUOTES = [
+  "Um dia de cada vez, com intenção e leveza.",
+  "A constância constrói a sua melhor versão.",
+  "Seja a sua prioridade todos os dias.",
+  "Feito é melhor que perfeito.",
+  "Seu ritmo também é progresso.",
+  "Hoje eu escolho evoluir.",
+];
 
 const HomePage = () => {
   const [showNotifications, setShowNotifications] = useState(false);
@@ -29,10 +34,21 @@ const HomePage = () => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [completedHabits, setCompletedHabits] = useState<Set<string>>(new Set());
   const [unreadCount, setUnreadCount] = useState(0);
+  const [now, setNow] = useState(() => new Date());
+  const [currentQuote, setCurrentQuote] = useState(0);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const view = searchParams.get("view");
   const { user } = useAuth();
+
+  useEffect(() => {
+    const clock = window.setInterval(() => setNow(new Date()), 30000);
+    const quotes = window.setInterval(() => setCurrentQuote((prev) => (prev + 1) % HOME_QUOTES.length), 4000);
+    return () => {
+      window.clearInterval(clock);
+      window.clearInterval(quotes);
+    };
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -69,7 +85,6 @@ const HomePage = () => {
     checkUpdates();
   }, [user]);
 
-  // Listen for global event to open updates modal (from push notification toast)
   useEffect(() => {
     const handler = () => setShowUpdates(true);
     window.addEventListener("glowup:show-updates", handler);
@@ -89,239 +104,185 @@ const HomePage = () => {
   }, [user, fetchUnread]);
 
   const greeting = () => {
-    const hour = new Date().getHours();
+    const hour = now.getHours();
     if (hour < 12) return "Bom dia";
     if (hour < 18) return "Boa tarde";
     return "Boa noite";
   };
 
-
   if (view && ["trilhas", "programas", "agenda", "biblia", "fase"].includes(view)) return <HomeTabViews view={view} />;
 
   return (
-    <div className="home-compact min-h-screen bg-background">
-      {/* ═══════════════════════════════════════════ */}
-      {/* PREMIUM HEADER */}
-      {/* ═══════════════════════════════════════════ */}
-      <header className="relative px-5 pt-8 pb-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <img src={brandLogo} alt="Gloow Up Club" className="h-11 w-11 object-contain rounded-full border border-border" />
+    <div className="home-dashboard min-h-screen">
+      <header className="home-header">
+        <div className="home-header-top">
+          <div className="home-brand-block">
+            <img src={brandLogo} alt="Gloow Up Club" className="home-logo" />
             <div className="min-w-0">
               <p className="eyebrow">Gloow Up Club</p>
-              <h1 aria-label="Home do Gloow Up Club — painel da membra" className="font-display text-[26px] leading-tight text-foreground">{greeting()}, <span className="title-accent block sm:inline">extraordinárias</span></h1>
+              <h1 aria-label="Home do Gloow Up Club — painel da membra" className="home-greeting">
+                {greeting()}, <span className="title-accent">extraordinárias</span>
+              </h1>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-1">
-            {isAdmin && (
-              <button onClick={() => navigate("/admin/atividade")} className="icon-circle h-10 w-10 hover:bg-secondary transition-colors" title="Painel Admin">
-                <Shield className="h-4 w-4 text-primary" />
-              </button>
-            )}
-            <button onClick={() => setShowNotifications(!showNotifications)} aria-label="Abrir notificações" className="icon-circle relative h-10 w-10 hover:bg-secondary transition-colors">
-              <Bell className="h-4 w-4 text-primary" strokeWidth={1.6} />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary text-[8px] font-bold text-primary-foreground flex items-center justify-center">{unreadCount > 9 ? "9+" : unreadCount}</span>
+
+          <div className="home-header-side">
+            <time className="home-clock-block" dateTime={now.toISOString()}>
+              <span className="home-clock">{now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="home-date">{now.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" })}</span>
+            </time>
+            <div className="home-header-actions">
+              {isAdmin && (
+                <button onClick={() => navigate("/admin/atividade")} className="home-icon-button" title="Painel Admin" aria-label="Abrir painel administrativo">
+                  <Shield className="h-4 w-4" />
+                </button>
               )}
-            </button>
-            <button onClick={() => navigate("/settings")} aria-label="Abrir configurações" className="icon-circle h-10 w-10 hover:bg-secondary transition-colors">
-              <Settings className="h-4 w-4 text-primary" strokeWidth={1.6} />
-            </button>
+              <button onClick={() => setShowNotifications(!showNotifications)} aria-label="Abrir notificações" className="home-icon-button relative">
+                <Bell className="h-4 w-4" strokeWidth={1.6} />
+                {unreadCount > 0 && (
+                  <span className="home-notification-badge">{unreadCount > 9 ? "9+" : unreadCount}</span>
+                )}
+              </button>
+              <button onClick={() => navigate("/settings")} aria-label="Abrir configurações" className="home-icon-button">
+                <Settings className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+            </div>
           </div>
         </div>
-
-        <div className="mt-5 hairline" />
       </header>
 
+      <div className="home-phrase-strip" aria-label="Frases motivadoras">
+        <span className="home-phrase-label"><Sparkles className="h-3 w-3" /> Para hoje</span>
+        <p key={currentQuote} className="home-quote-text">“{HOME_QUOTES[currentQuote]}”</p>
+        <span className="home-phrase-dots" aria-hidden="true"><i /><i /><i /></span>
+      </div>
 
       {showUpdates && <AppUpdatesModal onClose={() => { setShowUpdates(false); setHasUnreadUpdates(false); }} />}
       {showNotifications && <NotificationsPanel onClose={() => { setShowNotifications(false); fetchUnread(); }} />}
 
-      <div className="px-5 space-y-7 pb-8">
-        {/* ═══════════════════════════════════════════ */}
-        {/* WELCOME BANNER, Primeira ação da rainha */}
-        {/* ═══════════════════════════════════════════ */}
-        <section
-          className="animate-stagger"
-          style={{ "--stagger": 0 } as React.CSSProperties}
-        >
-          <div className="ed-hero relative overflow-hidden animate-gradient-shift" style={{ backgroundImage: "linear-gradient(135deg,#F3E1D5,#E1C0B0,#F1DB9F,#F3E1D5)" }}>
-            <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-background/50 blur-3xl animate-blob" />
-            <span aria-hidden className="pointer-events-none absolute right-24 bottom-0 h-32 w-32 rounded-full bg-[#F1DB9F]/60 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-1/2">
-              {(["sparkles","flower","crown","star","sparkles","flower"] as const).map((n, i) => (
-                <span key={i} className={cn("absolute bottom-4 animate-emoji-rise", i > 2 && "hide-mobile-particle")} style={{ left: `${10 + i * 15}%`, animationDelay: `${i * 1.15}s` }}>
-                  <AnimatedEmoji name={n} size={26} motion="none" />
-                </span>
-              ))}
+      <main className="home-content">
+        <div className="home-top-grid">
+          <section className="home-panel home-today-panel animate-stagger" style={{ "--stagger": 0 } as React.CSSProperties}>
+            <div className="home-panel-heading">
+              <div>
+                <p className="eyebrow">Seu foco</p>
+                <h2>Para hoje</h2>
+              </div>
+              <span className="home-panel-badge">{now.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}</span>
             </div>
-            <div className="relative">
-            <p className="eyebrow text-[hsl(24_30%_25%)]">Comece por aqui</p>
-            <h2 className="mt-1 font-display text-[30px] leading-[1.05]">
-              Apresente-se para o <span className="italic">clube</span>
-            </h2>
-            <p className="mt-2 text-[13px] font-body max-w-md text-[hsl(24_25%_25%)]">
-              Esse é o seu primeiro passo. Conte quem você é, conecte-se com outras extraordinárias e ative o seu lugar na comunidade.
-            </p>
 
-            <button
-              onClick={() => navigate("/apresentacoes")}
-              className="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-body text-[13px] font-semibold tracking-wide hover:opacity-90 active:scale-[0.98] transition-all"
-            >
-              <Heart className="h-4 w-4" />
-              Fazer minha apresentação
-              <ChevronRight className="h-4 w-4" />
+            <div className="home-today-intro">
+              <p className="eyebrow">Comece por aqui</p>
+              <h3>Apresente-se para o <span className="title-accent">clube</span></h3>
+              <p className="home-today-copy">
+                Esse é o seu primeiro passo. Conte quem você é, conecte-se com outras extraordinárias e ative o seu lugar na comunidade.
+              </p>
+              <button onClick={() => navigate("/apresentacoes")} className="home-primary-action">
+                <Heart className="h-4 w-4" />
+                Fazer minha apresentação
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <div className="home-quick-actions">
+                <button onClick={() => navigate("/bem-vindo")} className="home-secondary-action">
+                  <Crown className="h-4 w-4" />
+                  <span>Boas-vindas</span>
+                </button>
+                <button onClick={() => navigate("/ranking-mensal")} className="home-secondary-action">
+                  <Trophy className="h-4 w-4" />
+                  <span>Top clubbers</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="home-future"><FutureSelfMessage /></div>
+          </section>
+
+          <section className="home-panel home-habits-panel animate-stagger" style={{ "--stagger": 1 } as React.CSSProperties}>
+            <div className="home-panel-heading">
+              <div>
+                <p className="eyebrow">Constância</p>
+                <h2>Hábitos</h2>
+              </div>
+              <span className="home-panel-badge">Seu ritmo</span>
+            </div>
+            <div className="home-embedded"><DailyStreak completedHabits={completedHabits} requiredHabits={["meditate", "goals"]} /></div>
+            <button onClick={() => navigate("/checkpoints")} className="home-checkpoint">
+              <span className="home-checkpoint-icon"><ClipboardCheck className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1">
+                <strong>Check-points do dia</strong>
+                <small>Complete tarefas, acumule pontos e suba no ranking.</small>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0" />
             </button>
+          </section>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <button
-                onClick={() => navigate("/bem-vindo")}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-full bg-background/70 border border-background/60 hover:bg-background transition-all text-left"
-              >
-                <Crown className="h-4 w-4 text-primary flex-shrink-0" />
-                <span className="text-[11px] font-body font-semibold truncate">Boas-vindas</span>
-              </button>
-              <button
-                onClick={() => navigate("/ranking-mensal")}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-full bg-background/70 border border-background/60 hover:bg-background transition-all text-left"
-              >
-                <Trophy className="h-4 w-4 text-primary flex-shrink-0" />
-                <span className="text-[11px] font-body font-semibold truncate">Top clubbers</span>
-              </button>
-            </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* MENSAGEM DA VERSÃO FUTURA (Bloco 6) */}
-        {/* ═══════════════════════════════════════════ */}
-        <FutureSelfMessage />
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* COMUNIDADE, WhatsApp group CTA (logo abaixo do Comece por aqui) */}
-        {/* ═══════════════════════════════════════════ */}
-        <section className="animate-stagger space-y-4" style={{ "--stagger": 1 } as React.CSSProperties}>
-          <SectionHeading eyebrow="Seus rituais" title="Do dia a dia" />
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {[
-              { icon: MessageCircle, emoji: null, title: "Grupo do WhatsApp", sub: "Conecte-se com outras rainhas e cresça junto", tag: "Entrar", href: "https://chat.whatsapp.com/KqwvIi2Ht238RoSMVCS7J0", to: undefined },
-              { icon: ThermometerSun, emoji: null, title: "Termômetro do mês", sub: "Três perguntas rápidas pra ajustar o app pro seu momento", tag: "Responder", href: undefined, to: "/meu-mes" },
-              { icon: Trophy, emoji: null, title: new Date().getDay() === 5 ? "Sexta da vitória" : "Resumo da semana", sub: "Veja tudo que você construiu nos últimos 7 dias", tag: new Date().getDay() === 5 ? "Hoje" : null, href: undefined, to: "/resumo-sexta" },
-              { icon: null, emoji: "🥗", title: "Plano alimentar da semana", sub: "7 dias, 5 refeições, lista de compras pronta", tag: "IA", href: undefined, to: "/plano-alimentar" },
-            ].map(({ icon: Icon, emoji, title, sub, tag, href, to }, i) => {
-              const inner = (
-                <>
-                  <span className="ed-row-icon h-10 w-10">
-                    {emoji ? <span className="text-lg">{emoji}</span> : Icon ? <Icon className="h-[18px] w-[18px]" /> : null}
-                  </span>
-                  <span className="font-display text-[15px] leading-tight text-foreground">{title}</span>
-                  <span className="text-[11px] font-body leading-snug text-muted-foreground line-clamp-2">{sub}</span>
-                  {tag && <span className="ed-block-tag">{tag}</span>}
-                </>
-              );
-              const className = cn(
-                "ed-block group animate-stagger cursor-pointer",
-                "hover:-translate-y-1 active:scale-[0.98]"
-              );
-              return href ? (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={className} style={{ "--stagger": 2 + i } as React.CSSProperties}>{inner}</a>
-              ) : (
-                <button key={to} onClick={() => navigate(to)} className={className} style={{ "--stagger": 2 + i } as React.CSSProperties}>{inner}</button>
-              );
-            })}
-          </div>
-        </section>
-
-
-
-
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* STREAK, Premium glass card */}
-        {/* ═══════════════════════════════════════════ */}
-        <div className="animate-stagger" style={{ "--stagger": 1 } as React.CSSProperties}>
-          <DailyStreak completedHabits={completedHabits} requiredHabits={["meditate", "goals"]} />
-        </div>
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* MEDALS, Elegant showcase */}
-
-        {/* ═══════════════════════════════════════════ */}
-        <div className="animate-stagger" style={{ "--stagger": 1 } as React.CSSProperties}>
-          <StreakMedals streak={streakCount} />
-        </div>
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* DAILY INSPIRATION, Cinematic section */}
-        {/* ═══════════════════════════════════════════ */}
-        <section className="space-y-4">
-          <div className="animate-stagger" style={{ "--stagger": 2 } as React.CSSProperties}>
-            <SectionHeading eyebrow="Manhã" title="Para começar o dia" />
-          </div>
-
-          <div className="animate-stagger" style={{ "--stagger": 3 } as React.CSSProperties}>
-            <DailyDevotional />
-          </div>
-          <div className="animate-stagger" style={{ "--stagger": 4 } as React.CSSProperties}>
-            <AffirmationCard />
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════ */}
-        {/* CHECK-POINTS DO DIA — card direcionador      */}
-        {/* ═══════════════════════════════════════════ */}
-        <section className="animate-stagger" style={{ "--stagger": 5 } as React.CSSProperties}>
-          <button
-            onClick={() => navigate("/checkpoints")}
-            className="w-full text-left group"
-          >
-            <div className="ed-card px-5 py-5 flex items-center gap-4 transition-all hover:shadow-lg active:scale-[0.99]">
-              <div className="h-12 w-12 rounded-full bg-gradient-gold flex items-center justify-center shadow-gold shrink-0">
-                <ClipboardCheck className="h-5 w-5 text-primary-foreground" />
+          <section className="home-panel home-week-panel animate-stagger" style={{ "--stagger": 2 } as React.CSSProperties}>
+            <div className="home-panel-heading">
+              <div>
+                <p className="eyebrow">Seus rituais</p>
+                <h2>Minha semana</h2>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-display text-[15px] font-semibold text-foreground">Check-points do dia</p>
-                <p className="text-[12px] font-body text-muted-foreground leading-snug">
-                  Pequenas vitórias diárias que transformam sua rotina. Complete tarefas, acumule pontos e suba no ranking das Extraordinárias do mês.
-                </p>
-              </div>
-              <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-gold transition-colors shrink-0" />
+              <span className="home-panel-badge">Do dia a dia</span>
             </div>
-          </button>
+            <div className="home-ritual-grid">
+              {[
+                { icon: MessageCircle, emoji: null, title: "Grupo do WhatsApp", sub: "Conecte-se com outras rainhas e cresça junto", tag: "Entrar", href: "https://chat.whatsapp.com/KqwvIi2Ht238RoSMVCS7J0", to: undefined },
+                { icon: ThermometerSun, emoji: null, title: "Termômetro do mês", sub: "Três perguntas rápidas pra ajustar o app pro seu momento", tag: "Responder", href: undefined, to: "/meu-mes" },
+                { icon: Trophy, emoji: null, title: now.getDay() === 5 ? "Sexta da vitória" : "Resumo da semana", sub: "Veja tudo que você construiu nos últimos 7 dias", tag: now.getDay() === 5 ? "Hoje" : null, href: undefined, to: "/resumo-sexta" },
+                { icon: null, emoji: "🥗", title: "Plano alimentar da semana", sub: "7 dias, 5 refeições, lista de compras pronta", tag: "IA", href: undefined, to: "/plano-alimentar" },
+              ].map(({ icon: Icon, emoji, title, sub, tag, href, to }, i) => {
+                const inner = (
+                  <>
+                    <span className="home-ritual-icon">
+                      {emoji ? <span className="text-lg">{emoji}</span> : Icon ? <Icon className="h-[18px] w-[18px]" /> : null}
+                    </span>
+                    <span className="home-ritual-title">{title}</span>
+                    <span className="home-ritual-copy">{sub}</span>
+                    {tag && <span className="home-ritual-tag">{tag}</span>}
+                  </>
+                );
+                const className = cn("home-ritual-card animate-stagger");
+                return href ? (
+                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={className} style={{ "--stagger": 3 + i } as React.CSSProperties}>{inner}</a>
+                ) : (
+                  <button key={to} onClick={() => navigate(to)} className={className} style={{ "--stagger": 3 + i } as React.CSSProperties}>{inner}</button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="home-panel home-summary-panel animate-stagger" style={{ "--stagger": 3 } as React.CSSProperties}>
+            <div className="home-panel-heading">
+              <div>
+                <p className="eyebrow">Sua evolução</p>
+                <h2>Resumo</h2>
+              </div>
+              <Trophy className="h-4 w-4 text-primary" />
+            </div>
+            <div className="home-embedded"><StreakMedals streak={streakCount} /></div>
+            <div className="home-progress"><ProgressPulseWidget /></div>
+          </section>
+        </div>
+
+        <section className="home-panel home-inspiration-panel">
+          <SectionHeading eyebrow="Manhã" title="Para começar o dia" />
+          <div className="home-inspiration-grid">
+            <div className="animate-stagger" style={{ "--stagger": 7 } as React.CSSProperties}><DailyDevotional /></div>
+            <div className="animate-stagger" style={{ "--stagger": 8 } as React.CSSProperties}><AffirmationCard /></div>
+          </div>
         </section>
 
-        {/* ═══════════════════════════════════════════ */}
-        {/* PROGRESS PULSE, Metas + Finanças (dopamina visual) */}
-        {/* ═══════════════════════════════════════════ */}
-        <div className="animate-stagger" style={{ "--stagger": 8 } as React.CSSProperties}>
-          <ProgressPulseWidget />
+        <div className="home-post animate-stagger" style={{ "--stagger": 9 } as React.CSSProperties}>
+          <PostConquista completedCount={completedHabits.size} totalCount={HABITS_COUNT} streak={streakCount} />
         </div>
 
-        {/* ═══════════════════════════════════════════ */}
-        {/* POST CONQUISTA */}
-        {/* ═══════════════════════════════════════════ */}
-        <div className="animate-stagger" style={{ "--stagger": 13 } as React.CSSProperties}>
-          <PostConquista
-            completedCount={completedHabits.size}
-            totalCount={HABITS_COUNT}
-            streak={streakCount}
-          />
-        </div>
-
-        {/* Bottom signature */}
-        <div className="text-center pt-6 pb-2 animate-stagger" style={{ "--stagger": 15 } as React.CSSProperties}>
-          <div className="hairline mb-4" />
-          <p className="eyebrow text-[9px]">
-            Gloow Up Club · Feito para mulheres extraordinárias
-          </p>
-        </div>
-
-      </div>
+        <footer className="home-footer">
+          <div className="hairline" />
+          <p className="eyebrow">Gloow Up Club · Feito para mulheres extraordinárias</p>
+        </footer>
+      </main>
     </div>
   );
-
 };
 
 export default HomePage;

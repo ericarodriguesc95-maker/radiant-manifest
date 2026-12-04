@@ -22,19 +22,18 @@ const eliteQuotes = [
   "Grandes mulheres constroem em silêncio e surpreendem em público.",
 ];
 
-// Light premium palette, matches app theme
+// Shared editorial palette, defined as semantic tokens in index.css.
 const C = {
-  bg: "#FAF7F0",
-  bgSoft: "#F3EDE0",
-  card: "#FFFFFF",
-  gold: "#C99429",
-  goldSoft: "rgba(201,148,41,0.15)",
-  goldBorder: "rgba(201,148,41,0.28)",
-  ink: "#2A2317",
-  inkDim: "rgba(42,35,23,0.65)",
-  inkFaint: "rgba(42,35,23,0.35)",
-  inputBg: "rgba(42,35,23,0.03)",
-  inputBorder: "rgba(42,35,23,0.10)",
+  card: "hsl(var(--editorial-surface) / 0.96)",
+  rose: "hsl(var(--editorial-rose))",
+  roseSoft: "hsl(var(--editorial-rose) / 0.14)",
+  roseBorder: "hsl(var(--editorial-rose) / 0.28)",
+  ink: "hsl(var(--editorial-ink))",
+  inkDim: "hsl(var(--editorial-ink) / 0.68)",
+  inkFaint: "hsl(var(--editorial-muted))",
+  inputBg: "hsl(var(--editorial-surface-soft) / 0.72)",
+  inputBorder: "hsl(var(--editorial-line))",
+  onRose: "hsl(var(--editorial-on-rose))",
 };
 
 export default function LoginPage() {
@@ -86,26 +85,15 @@ export default function LoginPage() {
         <meta property="og:url" content="https://www.gloowupclub.com/login" />
         <link rel="canonical" href="https://www.gloowupclub.com/login" />
       </Helmet>
-    <div
-      className="min-h-screen relative overflow-hidden"
-      style={{
-        background: `linear-gradient(180deg, hsl(32 30% 97% / 0.92), hsl(30 28% 94% / 0.92)),
-          radial-gradient(100% 60% at 50% 0%, hsl(32 30% 100% / 0.7) 0%, transparent 55%),
-          radial-gradient(100% 60% at 50% 100%, hsl(24 45% 88% / 0.35) 0%, transparent 55%),
-          radial-gradient(45% 90% at -5% 50%, hsl(24 48% 88% / 0.35) 0%, transparent 55%),
-          radial-gradient(45% 90% at 105% 50%, hsl(19 48% 84% / 0.32) 0%, transparent 55%)`,
-        backdropFilter: "blur(18px) saturate(1.05)",
-        WebkitBackdropFilter: "blur(18px) saturate(1.05)",
-      }}
-    >
-      {/* Ambient gold glow */}
+    <div className="login-screen min-h-screen relative overflow-hidden">
+      {/* Ambient rose glow */}
       <div
         className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: `radial-gradient(circle, ${C.goldSoft}, transparent 70%)` }}
+        style={{ background: "var(--gradient-login-ambient)" }}
       />
       <div
         className="absolute bottom-[-15%] right-[-10%] w-[400px] h-[400px] rounded-full pointer-events-none"
-        style={{ background: `radial-gradient(circle, ${C.goldSoft}, transparent 70%)` }}
+        style={{ background: "var(--gradient-login-ambient)" }}
       />
 
       <style>{`
@@ -121,7 +109,7 @@ export default function LoginPage() {
         .pulsing-text { animation: text-pulse 3s ease-in-out infinite; }
       `}</style>
 
-      {/* Floating gold dots */}
+      {/* Floating rose dots */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {[
           { top: "12%", left: "8%", delay: "0s" },
@@ -139,8 +127,8 @@ export default function LoginPage() {
             style={{
               width: "4px",
               height: "4px",
-              background: C.gold,
-              boxShadow: `0 0 10px ${C.gold}80, 0 0 20px ${C.gold}40`,
+              background: C.rose,
+              boxShadow: "var(--shadow-login-dot)",
               ...pos,
               animationDelay: pos.delay,
             }}
@@ -168,7 +156,7 @@ export default function LoginPage() {
               style={{
                 ...pos,
                 maxWidth: pos.maxW,
-                color: C.gold,
+                color: C.rose,
                 fontFamily: "'Georgia', serif",
                 animationDelay: delays[i],
               }}
@@ -192,7 +180,7 @@ export default function LoginPage() {
             }}
           >
             Bem-vinda de volta,{" "}
-            <em style={{ color: C.gold, fontStyle: "italic" }}>Extraordinária</em>.
+            <em style={{ color: C.rose, fontStyle: "italic" }}>Extraordinária</em>.
           </h1>
           <p
             className="mt-2 text-sm italic"
@@ -222,8 +210,8 @@ export default function LoginPage() {
           className="w-full max-w-md rounded-3xl p-8 space-y-6 border"
           style={{
             background: C.card,
-            borderColor: C.goldBorder,
-            boxShadow: "0 25px 60px -15px rgba(42,35,23,0.15), 0 0 40px -10px rgba(201,148,41,0.15)",
+            borderColor: C.roseBorder,
+            boxShadow: "var(--shadow-login-card)",
           }}
         >
           {/* Logo */}
@@ -232,12 +220,12 @@ export default function LoginPage() {
               src={brandLogo}
               alt="Gloow Up Club"
               className="mx-auto h-28 w-auto object-contain rounded-2xl"
-              style={{ boxShadow: "0 10px 40px -10px rgba(201,148,41,0.3)" }}
+              style={{ boxShadow: "var(--shadow-login-logo)" }}
             />
-            <p className="text-[10px] tracking-[0.25em] uppercase mt-1" style={{ color: C.gold }}>
+            <p className="text-[10px] tracking-[0.25em] uppercase mt-1" style={{ color: C.rose }}>
               O ecossistema de alta performance
             </p>
-            <p className="text-[10px] tracking-[0.25em] uppercase" style={{ color: C.gold }}>
+            <p className="text-[10px] tracking-[0.25em] uppercase" style={{ color: C.rose }}>
               para mulheres extraordinárias
             </p>
           </div>
@@ -289,7 +277,7 @@ export default function LoginPage() {
                   border: `1px solid ${C.inputBorder}`,
                 }}
               >
-                <Mail className="h-4 w-4 flex-shrink-0" style={{ color: C.gold }} />
+                <Mail className="h-4 w-4 flex-shrink-0" style={{ color: C.rose }} />
                 <input
                   type="email"
                   placeholder="seu@email.com"
@@ -309,7 +297,7 @@ export default function LoginPage() {
                   border: `1px solid ${C.inputBorder}`,
                 }}
               >
-                <Lock className="h-4 w-4 flex-shrink-0" style={{ color: C.gold }} />
+                <Lock className="h-4 w-4 flex-shrink-0" style={{ color: C.rose }} />
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
@@ -324,7 +312,7 @@ export default function LoginPage() {
                 </button>
               </div>
               <div className="text-right">
-                <Link to="/forgot-password" className="text-[11px] hover:underline" style={{ color: C.gold }}>
+                <Link to="/forgot-password" className="text-[11px] hover:underline" style={{ color: C.rose }}>
                   Esqueci minha senha
                 </Link>
               </div>
@@ -335,9 +323,9 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full h-12 rounded-xl text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] hover:shadow-lg disabled:opacity-50"
               style={{
-                background: C.gold,
-                color: "#FFFFFF",
-                boxShadow: "0 4px 20px -4px rgba(201,148,41,0.4)",
+                background: C.rose,
+                color: C.onRose,
+                boxShadow: "var(--shadow-login-button)",
               }}
             >
               {loading ? "Entrando..." : "Acessar minha conta"}
@@ -346,15 +334,15 @@ export default function LoginPage() {
 
           {/* Promoção */}
           <div className="text-center pt-2 space-y-2">
-            <p className="text-[10px]" style={{ color: C.gold }}>
+            <p className="text-[10px]" style={{ color: C.rose }}>
               ✦ Preço de lançamento · acesso vitalício
             </p>
             <p className="text-[10px]" style={{ color: C.inkDim }}>
               Ainda não é membra?{" "}
-              <a href="https://pay.kiwify.com.br/sDDf3dG" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: C.gold }}>
+              <a href="https://pay.kiwify.com.br/sDDf3dG" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: C.rose }}>
                 Entre agora
               </a>{" "}
-              por <strong style={{ color: C.gold }}>R$ 27,90 à vista no crédito ou pix</strong>
+              por <strong style={{ color: C.rose }}>R$ 27,90 à vista no crédito ou pix</strong>
               . Pagamento único. Acesso vitalício.
             </p>
           </div>
