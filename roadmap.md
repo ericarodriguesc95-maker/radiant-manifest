@@ -1,8 +1,8 @@
 # Current tasks
-- [ ] Apply the supplied pink, beige and lilac dashboard design to the signed-in Home and all internal screens while preserving content and destinations.
-- [ ] Restyle desktop and phone navigation to match the reference without changing routes or collapse behavior.
-- [ ] Apply the new typography and palette to Login and keep the rotating and pulsing phrases.
-- [ ] Verify the Home, internal screens and Login on phone and desktop, including phrase animation and navigation.
+- [x] Apply the supplied pink, beige and lilac dashboard design to the signed-in Home and all internal screens while preserving content and destinations.
+- [x] Restyle desktop and phone navigation to match the reference without changing routes or collapse behavior.
+- [x] Apply the new typography and palette to Login and keep the rotating and pulsing phrases.
+- [x] Verify the Home, internal screens and Login on phone and desktop, including phrase animation and navigation.
 - [x] Include age and city in future-self personalization.
 - [x] Personalize future-self messages with basic user input and allow minimizing the Home message.
 - [x] Change Home greeting from rainha to extraordinárias.

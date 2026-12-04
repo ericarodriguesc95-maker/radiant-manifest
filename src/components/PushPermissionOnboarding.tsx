@@ -51,7 +51,7 @@ export default function PushPermissionOnboarding() {
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) handleLater(); }}>
-      <DialogContent className="max-w-md border border-[#D4AF37]/30 bg-card text-foreground">
+      <DialogContent className="max-w-md border-primary/25 bg-card text-foreground">
         <button
           onClick={handleLater}
           className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
@@ -61,8 +61,8 @@ export default function PushPermissionOnboarding() {
         </button>
 
         <DialogHeader className="space-y-3 pt-2">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#D4AF37] to-[#b8941f] shadow-[0_0_30px_rgba(212,175,55,0.5)]">
-            <BellRing className="h-8 w-8 text-black" />
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary shadow-brand">
+            <BellRing className="h-8 w-8 text-primary-foreground" />
           </div>
           <DialogTitle className="text-center text-xl font-semibold tracking-wide">
             Não perca seu glow diário, rainha 👑
@@ -79,8 +79,8 @@ export default function PushPermissionOnboarding() {
           <Benefit icon={<ShieldCheck className="h-4 w-4" />} text="100% privado · você desativa quando quiser" />
         </div>
 
-        <div className="rounded-lg border border-[#D4AF37]/20 bg-[#D4AF37]/5 p-3 text-xs text-muted-foreground">
-          <strong className="text-[#D4AF37]">Como funciona:</strong> seu navegador vai abrir
+        <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-xs text-muted-foreground">
+          <strong className="text-primary">Como funciona:</strong> seu navegador vai abrir
           uma caixinha pedindo permissão. Toque em <span className="text-foreground">"Permitir"</span> para receber.
         </div>
 
@@ -88,7 +88,7 @@ export default function PushPermissionOnboarding() {
           <Button
             onClick={handleEnable}
             disabled={loading}
-            className="w-full bg-[#D4AF37] text-black hover:bg-[#b8941f] font-semibold"
+            className="w-full font-semibold"
           >
             <Bell className="mr-2 h-4 w-4" />
             {loading ? "Ativando..." : "Ativar notificações"}
@@ -109,7 +109,7 @@ export default function PushPermissionOnboarding() {
 function Benefit({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
     <div className="flex items-center gap-3 text-sm">
-      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4AF37]/15 text-[#D4AF37]">
+      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
         {icon}
       </div>
       <span className="text-foreground">{text}</span>

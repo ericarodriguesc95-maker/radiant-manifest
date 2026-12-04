@@ -46,13 +46,13 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
   return (
     <div
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden transition-opacity duration-500 ${phase === "exit" ? "opacity-0" : "opacity-100"}`}
-      style={{ background: "linear-gradient(180deg, #FAF7F0, #F3EDE0 50%, #FAF7F0)" }}
+      style={{ background: "linear-gradient(180deg, hsl(var(--editorial-surface)), hsl(var(--editorial-canvas)) 50%, hsl(var(--editorial-surface)))" }}
     >
       {/* Gold radial glow */}
       <div
         className="absolute w-[500px] h-[500px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(circle, hsl(43 72% 52% / 0.18) 0%, transparent 70%)",
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.18) 0%, transparent 70%)",
           animation: "splash-pulse 2.5s ease-in-out infinite",
         }}
       />
@@ -67,7 +67,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
-            backgroundColor: `hsl(43 72% ${45 + Math.random() * 15}%)`,
+            backgroundColor: p.id % 3 === 0 ? "hsl(var(--accent))" : "hsl(var(--brand-light))",
             opacity: 0,
             animation: `splash-particle-float ${p.duration}s ${p.delay}s ease-in-out infinite`,
             ["--drift" as string]: `${p.drift}px`,
@@ -86,7 +86,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
           <div
             className="absolute inset-0 -m-6 rounded-full"
             style={{
-              background: "radial-gradient(circle, hsl(43 72% 52% / 0.3) 0%, transparent 70%)",
+              background: "radial-gradient(circle, hsl(var(--primary) / 0.26) 0%, transparent 70%)",
               animation: "splash-ring 2s ease-in-out infinite",
             }}
           />
@@ -95,17 +95,17 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
             alt="Gloow Up Club"
             className="relative h-32 w-32 object-contain rounded-2xl"
             style={{
-              boxShadow: "0 15px 50px -10px rgba(201,148,41,0.4)",
+              boxShadow: "var(--shadow-login-logo)",
             }}
           />
         </div>
 
         {/* Loading bar */}
-        <div className="w-32 h-[2px] rounded-full overflow-hidden mt-3" style={{ background: "rgba(42,35,23,0.10)" }}>
+        <div className="w-32 h-[2px] rounded-full overflow-hidden mt-3 bg-border">
           <div
             className="h-full rounded-full"
             style={{
-              background: "linear-gradient(90deg, hsl(43 72% 52%), hsl(43 55% 65%))",
+              background: "linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)))",
               animation: `splash-load ${SPLASH_DURATION - 600}ms ease-out forwards`,
             }}
           />
@@ -117,7 +117,7 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
         className={`absolute bottom-12 font-body text-xs tracking-widest transition-opacity duration-700 ${
           phase === "enter" ? "opacity-0" : "opacity-100"
         }`}
-        style={{ color: "hsl(43 40% 40%)" }}
+        style={{ color: "hsl(var(--muted-foreground))" }}
       >
         SUA TRANSFORMAÇÃO COMEÇA AQUI
       </p>
