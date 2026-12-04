@@ -8,7 +8,7 @@ import { PieChart as RPieChart, Pie, Cell } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import { financeYears } from "@/lib/finance-period";
+import { financeYears, previousFinancePeriod } from "@/lib/finance-period";
 import ReactMarkdown from "react-markdown";
 import FinanceProfileQuiz from "@/components/finance/FinanceProfileQuiz";
 import { supabase } from "@/integrations/supabase/client";
@@ -244,6 +244,8 @@ const FinancasPage = () => {
   const [newType, setNewType] = useState<EntryType>("renda");
   const [notes, setNotes] = useState("");
   const [notesSaving, setNotesSaving] = useState(false);
+  const [copying, setCopying] = useState(false);
+  const copyingRef = useRef(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDesc, setEditDesc] = useState("");
   const [editAmount, setEditAmount] = useState("");
@@ -487,22 +489,35 @@ const FinancasPage = () => {
 
   // ─── Copiar lançamentos do mês anterior ──────────────────────────────────
   const copyFromPreviousMonth = async () => {
-    if (!user) return;
-    const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
-    const prevYear = currentMonth === 0 ? currentYear - 1 : currentYear;
-    const { data: prev } = await supabase
-      .from("finance_entries")
-      .select("description, amount, type")
-      .eq("user_id", user.id)
-      .eq("mode", mode)
-      .eq("month", prevMonth)
-      .eq("year", prevYear);
-    if (!prev || prev.length === 0) { toast.info("Nenhum lançamento no mês anterior."); return; }
-    const rows = prev.map((p: any) => ({ user_id: user.id, mode, month: currentMonth, year: currentYear, description: p.description, amount: p.amount, type: p.type }));
-    const { error } = await supabase.from("finance_entries").insert(rows);
-    if (error) { toast.error("Erro ao copiar"); return; }
-    toast.success(`${rows.length} lançamento(s) copiado(s)!`);
-    fetchEntries();
+    if (!user || copyingRef.current) return;
+    copyingRef.current = true;
+    setCopying(true);
+    const previous = previousFinancePeriod(currentYear, currentMonth);
+    const sourceLabel = `${monthNames[previous.month]} de ${previous.year}`;
+    try {
+      const { data: prev, error: readError } = await supabase
+        .from("finance_entries")
+        .select("description, amount, type")
+        .eq("user_id", user.id)
+        .eq("mode", mode)
+        .eq("month", previous.month)
+        .eq("year", previous.year);
+      if (readError) throw readError;
+      if (!prev || prev.length === 0) {
+        toast.info(`Nenhum lançamento em ${sourceLabel} nesta organização ${mode === "pf" ? "PF" : "CNPJ"}.`);
+        return;
+      }
+      const rows = prev.map(p => ({ user_id: user.id, mode, month: currentMonth, year: currentYear, description: p.description, amount: p.amount, type: p.type }));
+      const { error } = await supabase.from("finance_entries").insert(rows);
+      if (error) throw error;
+      await fetchEntries();
+      toast.success(`${rows.length} lançamento(s) de ${sourceLabel} copiado(s) para ${monthNames[currentMonth]} de ${currentYear}!`);
+    } catch {
+      toast.error(`Não foi possível copiar os lançamentos de ${sourceLabel}. Tente novamente.`);
+    } finally {
+      copyingRef.current = false;
+      setCopying(false);
+    }
   };
 
   // ─── Orçamento por categoria (Planejar) ──────────────────────────────────
@@ -815,6 +830,7 @@ const FinancasPage = () => {
           <div className="flex flex-wrap items-center gap-2">
             <select
               aria-label="Ano das finanças"
+              disabled={copying}
               value={currentYear}
               onChange={(e) => {
                 setCurrentYear(Number(e.target.value));
@@ -829,6 +845,7 @@ const FinancasPage = () => {
             </select>
             <select
               aria-label="Mês das finanças"
+              disabled={copying}
               value={currentMonth}
               onChange={(e) => setCurrentMonth(Number(e.target.value))}
               className="bg-gold/15 text-gold border border-gold/30 rounded-full px-4 py-1.5 text-xs font-body font-semibold outline-none focus:ring-2 focus:ring-gold/40"
@@ -857,10 +874,10 @@ const FinancasPage = () => {
         {/* PF / CNPJ */}
         <div className="flex items-center justify-between">
           <div className="flex bg-muted/30 rounded-full p-0.5 text-[10px] font-body">
-            <button onClick={() => setMode("pf")} className={cn("px-3 py-1.5 rounded-full transition-all", mode === "pf" ? "bg-gold text-background font-semibold" : "text-muted-foreground")}>
+            <button disabled={copying} onClick={() => setMode("pf")} className={cn("px-3 py-1.5 rounded-full transition-all", mode === "pf" ? "bg-gold text-background font-semibold" : "text-muted-foreground")}>
               <UserIcon className="h-3 w-3 inline mr-1" />PF
             </button>
-            <button onClick={() => setMode("cnpj")} className={cn("px-3 py-1.5 rounded-full transition-all", mode === "cnpj" ? "bg-gold text-background font-semibold" : "text-muted-foreground")}>
+            <button disabled={copying} onClick={() => setMode("cnpj")} className={cn("px-3 py-1.5 rounded-full transition-all", mode === "cnpj" ? "bg-gold text-background font-semibold" : "text-muted-foreground")}>
               <Briefcase className="h-3 w-3 inline mr-1" />CNPJ
             </button>
           </div>
@@ -1021,8 +1038,8 @@ const FinancasPage = () => {
           <TabsContent value="transacoes" className="space-y-3 mt-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-display font-semibold">Lançamentos do mês</h3>
-              <Button variant="outline" size="sm" className="text-[10px] gap-1" onClick={copyFromPreviousMonth}>
-                <Copy className="h-3 w-3" />Copiar do mês anterior
+              <Button variant="outline" size="sm" className="text-[10px] gap-1" disabled={copying || loading} onClick={copyFromPreviousMonth}>
+                <Copy className="h-3 w-3" />{copying ? "Copiando..." : "Copiar do mês anterior"}
               </Button>
             </div>
 
