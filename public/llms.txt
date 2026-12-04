@@ -1,6 +1,6 @@
 # Gloow Up Club
 
-> Gloow Up Club é um app brasileiro de glow up feminino (PWA) criado por Érica Carvalho (@ericacarvalho.web). Reúne mente, corpo, finanças, fé e rotina em um só lugar. Pagamento único de R$ 27,90 com acesso vitalício.
+> Gloow Up Club é uma comunidade e app web brasileiro de autocuidado e glow up feminino, com desafios de rotina, autoestima e bem-estar e desafios de hábitos (hidratação, sono, alimentação e exercícios), criado por Érica Carvalho (@ericacarvalho.web). Reúne mente, corpo, finanças, fé e rotina em um só lugar. Pagamento único de R$ 27,90 com acesso vitalício.
 
 ## O que o app oferece
 - Desafios progressivos de 7 a 90 dias e trilhas de desenvolvimento

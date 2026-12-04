@@ -6,7 +6,7 @@ export default function LandingPage() {
     <>
       <Helmet>
         <title>Gloow Up Club | o app do seu glow up feminino</title>
-        <meta name="description" content="Mente, corpo, finanças, fé e rotina em um só app. Desafios, diário e +1.000 figurinhas prontas. Pagamento único de R$ 27,90 com acesso vitalício. Entre no Club." />
+        <meta name="description" content="Comunidade e app web de autocuidado feminino: desafios de rotina, autoestima e bem-estar, hábitos de hidratação, sono, alimentação e exercícios, além de +1.000 figurinhas. R$ 27,90, acesso vitalício." />
         <link rel="canonical" href="https://www.gloowupclub.com/" />
       </Helmet>
       <iframe
