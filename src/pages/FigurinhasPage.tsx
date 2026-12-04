@@ -1,7 +1,10 @@
-import { useId, useMemo, useRef, useState } from "react";
-import { Download, Paintbrush, RotateCcw } from "lucide-react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Download, Paintbrush, RotateCcw, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { toast } from "sonner";
+import { downloadStickerFile, isIOSDevice, shareStickerFile, stickerFile } from "@/lib/sticker-download";
 
 const CATEGORIES: Record<string, { emoji: string[]; phrases: string[] }> = {
   "Fé": { emoji: ["🙏","✝️","🕊️","📖","💛","✨"], phrases: ["Deus no controle","Gratidão a Deus","Fé que move","Orando por você","De joelhos","Ele é fiel","Tudo posso","Deus é bom","Em oração","Fé e foco","Abençoada","Confia no processo","Deus cuida","Salmo do dia","Palavra viva","Coração grato","Meu refúgio","Graça sobre graça","Deus sabe","Paz de Cristo","Milagre vem","Filha do Rei","Louvando","Na presença","Fé inabalável","Devocional feito","Deus proverá","Glória a Deus","Amém","De comer rezando"] },
@@ -159,7 +162,7 @@ function drawSticker(text: string, emoji: string, s: St, effect: Effect, noEmoji
   return c.toDataURL("image/png");
 }
 
-async function download(text: string, emoji: string, s: St, effect: Effect, noEmoji = false) {
+async function prepareSticker(text: string, emoji: string, s: St, effect: Effect, noEmoji = false) {
   try {
     await Promise.all([
       document.fonts.load("700 40px Caveat"),
@@ -170,13 +173,13 @@ async function download(text: string, emoji: string, s: St, effect: Effect, noEm
       document.fonts.load("500 40px Raleway"),
     ]);
   } catch { /* usa as fontes disponíveis */ }
-  const a = document.createElement("a");
-  a.href = drawSticker(text, emoji, s, effect, noEmoji);
-  a.download = `figurinha-${text.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/gi, "-")}.png`;
-  a.click();
+  return stickerFile(drawSticker(text, emoji, s, effect, noEmoji), text);
 }
 
+const StickerDownloadContext = createContext<(text: string, emoji: string, s: St, effect: Effect, noEmoji?: boolean) => void>(() => {});
+
 function Preview({ text, emoji, s, effect, noEmoji = false }: { text: string; emoji: string; s: St; effect: Effect; noEmoji?: boolean }) {
+  const download = useContext(StickerDownloadContext);
   const [l1, l2] = splitLines(text);
   const arcId = `arco-${useId().replace(/:/g, "")}`;
   const show = !noEmoji && emoji.trim() !== "";
@@ -252,6 +255,36 @@ export default function FigurinhasPage() {
   const [customColor, setCustomColor] = useState<string | undefined>();
   const colorInput = useRef<HTMLInputElement>(null);
   const selectedStyle: St = { ...STYLES[myStyle], ink: customColor };
+  const [prepared, setPrepared] = useState<{ file: File; url: string } | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const preparing = useRef(false);
+  useEffect(() => () => { if (prepared) URL.revokeObjectURL(prepared.url); }, [prepared]);
+
+  const download = async (text: string, emoji: string, s: St, chosenEffect: Effect, withoutEmoji = false) => {
+    if (preparing.current) return;
+    preparing.current = true;
+    try {
+      const file = await prepareSticker(text, emoji, s, chosenEffect, withoutEmoji);
+      if (isIOSDevice(navigator)) {
+        setPrepared({ file, url: URL.createObjectURL(file) });
+      } else {
+        downloadStickerFile(file);
+      }
+    } catch {
+      toast.error("Não foi possível preparar a figurinha. Tente novamente.");
+    } finally {
+      preparing.current = false;
+    }
+  };
+
+  const share = async () => {
+    if (!prepared || sharing) return;
+    setSharing(true);
+    const result = await shareStickerFile(prepared.file);
+    setSharing(false);
+    if (result === "shared") setPrepared(null);
+    if (result === "unavailable") toast.info("O compartilhamento não está disponível aqui. Toque e segure a imagem para salvar, ou use Baixar PNG.");
+  };
 
   const all = useMemo(() => {
     const list: { text: string; emoji: string; s: (typeof STYLES)[number] }[] = [];
@@ -263,6 +296,7 @@ export default function FigurinhasPage() {
   const total = cats.reduce((n, c) => n + CATEGORIES[c].phrases.length * STYLES.length, 0) * EFFECTS.length;
 
   return (
+    <StickerDownloadContext.Provider value={download}>
     <div className="mx-auto max-w-5xl space-y-6 p-4 pb-28">
       <header>
         <p className="text-[11px] uppercase tracking-widest text-muted-foreground">Stories</p>
@@ -320,5 +354,19 @@ export default function FigurinhasPage() {
         <div className="text-center"><Button variant="outline" className="rounded-full" onClick={() => setLimit(limit + 84)}>Ver mais</Button></div>
       )}
     </div>
+    <Dialog open={Boolean(prepared)} onOpenChange={(open) => { if (!open && !sharing) setPrepared(null); }}>
+      <DialogContent className="max-w-sm">
+        <DialogTitle>Salvar figurinha</DialogTitle>
+        <DialogDescription>No iPhone, toque em Compartilhar e escolha Salvar Imagem. Você também pode tocar e segurar a figurinha abaixo para salvar.</DialogDescription>
+        {prepared && <>
+          <div className="rounded-lg bg-foreground p-3">
+            <img src={prepared.url} alt="Figurinha pronta para salvar" className="aspect-[2/1] w-full object-contain" />
+          </div>
+          <Button onClick={share} disabled={sharing}><Share2 className="mr-2 h-4 w-4" />{sharing ? "Compartilhando…" : "Compartilhar / Salvar imagem"}</Button>
+          <Button variant="outline" disabled={sharing} onClick={() => downloadStickerFile(prepared.file)}><Download className="mr-2 h-4 w-4" />Baixar PNG</Button>
+        </>}
+      </DialogContent>
+    </Dialog>
+    </StickerDownloadContext.Provider>
   );
 }
