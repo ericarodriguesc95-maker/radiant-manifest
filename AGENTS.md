@@ -11,3 +11,4 @@
 - Share the existing cycle phase read and estimation through useCurrentPhase. Why: the sidebar and phase card must show the same current phase without changing prediction rules.
 - Pass the optional sticker ink override to both previews and PNG rendering for every effect. Why: custom text colors must match downloaded stickers without replacing preset backgrounds.
 - Serve the sales page as the uploaded static HTML in public/vendas.html, embedded full screen by LandingPage; edit links in its LINKS script. Why: keeps the user's designed page exactly as supplied.
+- Keep finance year options in finance-period and pass the selected year through existing queries and saves. Why: next-year planning stays separate from previous records without new storage rules.

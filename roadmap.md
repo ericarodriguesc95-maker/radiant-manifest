@@ -13,4 +13,10 @@
 - [x] Verify signed-in navigation, real Bible progress and compact layouts on phone, tablet and notebook.
 - [x] Round the corners of the site favicon while preserving the current logo.
 - [x] Add a "só escrita, sem emoji" option that removes the emoji from every sticker effect (editorial, modo foco, texto em arco, pílula, escrita, giz) in both the catalog and the custom sticker creator.
-- [x] Add a Gloow Up Club sticker category with club phrases (e.g. "Extraordinárias faz assim", "team extraordinárias", "glow de hoje").- [x] Update the homepage tab text, search description and share image so searchers want to buy the glow up.
+- [x] Add a Gloow Up Club sticker category with club phrases (e.g. "Extraordinárias faz assim", "team extraordinárias", "glow de hoje").
+- [x] Update the homepage tab text, search description and share image so searchers want to buy the glow up.
+- [x] Use a screenshot of the first sales section as the social image and set the homepage title to “Gloow Up Club | o app do seu glow up feminino”.
+
+- [x] Add an option to organize finances for 2027 and verify switching years (saved record survives reload and is separate from 2026).
+
+- [x] Match the internal menu wordmark to the handwritten sales-page font in the second uploaded screenshot and verify it.

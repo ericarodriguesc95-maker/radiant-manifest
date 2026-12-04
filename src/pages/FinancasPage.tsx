@@ -8,6 +8,7 @@ import { PieChart as RPieChart, Pie, Cell } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { financeYears } from "@/lib/finance-period";
 import ReactMarkdown from "react-markdown";
 import FinanceProfileQuiz from "@/components/finance/FinanceProfileQuiz";
 import { supabase } from "@/integrations/supabase/client";
@@ -232,7 +233,8 @@ const FinancasPage = () => {
   const { user } = useAuth();
   const now = new Date();
   const [currentMonth, setCurrentMonth] = useState(now.getMonth());
-  const [currentYear] = useState(now.getFullYear());
+  const [currentYear, setCurrentYear] = useState(now.getFullYear());
+  const availableYears = financeYears(now.getFullYear());
   const [entries, setEntries] = useState<FinanceEntry[]>([]);
   const [allYearEntries, setAllYearEntries] = useState<{ month: number; type: string; amount: number }[]>([]);
   const [loading, setLoading] = useState(true);
@@ -810,17 +812,34 @@ const FinancasPage = () => {
               {showValues ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
             </button>
           </div>
-          <select
-            value={`${currentYear}-${currentMonth}`}
-            onChange={(e) => { const [, m] = e.target.value.split("-"); setCurrentMonth(parseInt(m)); }}
-            className="bg-gold/15 text-gold border border-gold/30 rounded-full px-4 py-1.5 text-xs font-body font-semibold outline-none focus:ring-2 focus:ring-gold/40"
-          >
-            {monthNames.map((m, i) => (
-              <option key={i} value={`${currentYear}-${i}`} className="bg-background text-foreground">
-                {m} {currentYear}
-              </option>
-            ))}
-          </select>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Ano das finanças"
+              value={currentYear}
+              onChange={(e) => {
+                setCurrentYear(Number(e.target.value));
+                setShowAdd(false);
+                setEditingId(null);
+              }}
+              className="bg-gold/15 text-gold border border-gold/30 rounded-full px-4 py-1.5 text-xs font-body font-semibold outline-none focus:ring-2 focus:ring-gold/40"
+            >
+              {availableYears.map(year => (
+                <option key={year} value={year} className="bg-background text-foreground">{year}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Mês das finanças"
+              value={currentMonth}
+              onChange={(e) => setCurrentMonth(Number(e.target.value))}
+              className="bg-gold/15 text-gold border border-gold/30 rounded-full px-4 py-1.5 text-xs font-body font-semibold outline-none focus:ring-2 focus:ring-gold/40"
+            >
+              {monthNames.map((m, i) => (
+                <option key={i} value={i} className="bg-background text-foreground">
+                  {m} {currentYear}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 mt-2">
           <p className="text-[11px] text-muted-foreground font-body">Quanto entra, quanto sai, quanto sobra. Você no comando, rainha. ✨</p>
