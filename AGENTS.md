@@ -10,3 +10,4 @@
 - Keep Home catalog views in HomeTabViews, selected through the existing root route's view query, and share destinations in app-navigation. Why: separate navigation screens preserve existing module routes and business logic.
 - Share the existing cycle phase read and estimation through useCurrentPhase. Why: the sidebar and phase card must show the same current phase without changing prediction rules.
 - Pass the optional sticker ink override to both previews and PNG rendering for every effect. Why: custom text colors must match downloaded stickers without replacing preset backgrounds.
+- Serve the sales page as the uploaded static HTML in public/vendas.html, embedded full screen by LandingPage; edit links in its LINKS script. Why: keeps the user's designed page exactly as supplied.
