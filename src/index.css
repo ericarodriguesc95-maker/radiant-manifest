@@ -54,6 +54,12 @@
     --font-display: 'Instrument Serif', Georgia, serif;
     --font-body: 'Mulish', system-ui, sans-serif;
     --font-wordmark: 'Reenie Beanie', cursive;
+    --agenda-habitos: 338 43% 50%;
+    --agenda-metas: 210 68% 45%;
+    --agenda-saude: 151 42% 36%;
+    --agenda-financas: 32 76% 38%;
+    --agenda-espiritual: 272 38% 49%;
+    --agenda-outros: 12 16% 41%;
 
     --gradient-brand: linear-gradient(135deg, hsl(339 52% 70%), hsl(338 42% 60%));
     --gradient-gold: linear-gradient(135deg, hsl(339 52% 70%), hsl(217 54% 82%));
@@ -752,6 +758,21 @@
 .sidebar-emoji { display: inline-flex; width: 18px; justify-content: center; flex-shrink: 0; font-size: 16px; line-height: 1; }
 .club-wordmark { display: inline-block; white-space: nowrap; font-family: var(--font-wordmark); font-size: 30px; font-weight: 400; line-height: 1; letter-spacing: 0; color: hsl(var(--primary)); }
 .club-wordmark-suffix { color: hsl(var(--foreground)); }
+.agenda-workspace { letter-spacing: 0; }
+.agenda-title { font-family: var(--font-wordmark); font-size: 54px; line-height: 1; letter-spacing: 0; color: hsl(var(--primary)); }
+.agenda-month-title { font-family: var(--font-body); font-size: 20px; font-weight: 700; letter-spacing: 0; }
+.agenda-event { color: hsl(var(--agenda-tone)); background: hsl(var(--agenda-tone) / 0.1); border-left: 3px solid hsl(var(--agenda-tone)); }
+.agenda-marker { background: hsl(var(--agenda-tone)); }
+.agenda-habitos { --agenda-tone: var(--agenda-habitos); }
+.agenda-metas { --agenda-tone: var(--agenda-metas); }
+.agenda-saude { --agenda-tone: var(--agenda-saude); }
+.agenda-financas { --agenda-tone: var(--agenda-financas); }
+.agenda-espiritual { --agenda-tone: var(--agenda-espiritual); }
+.agenda-outros { --agenda-tone: var(--agenda-outros); }
+.agenda-completed { --agenda-tone: var(--agenda-saude); }
+.agenda-completed .agenda-event-title { text-decoration: line-through; }
+.agenda-day { min-height: 118px; border-radius: 0; }
+@media (max-width: 639px) { .agenda-day { min-height: 74px; } .agenda-month-title { font-size: 16px; } }
 .home-phrase-dots { display: flex; flex: 0 0 auto; gap: 4px; }
 .home-phrase-dots i { width: 4px; height: 4px; border-radius: 999px; background: hsl(var(--editorial-rose-soft) / 0.72); }
 @keyframes home-quote-pulse { 0%, 100% { opacity: 0.62; transform: scale(0.995); } 50% { opacity: 1; transform: scale(1); } }

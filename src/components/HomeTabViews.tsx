@@ -49,7 +49,7 @@ export default function HomeTabViews({ view }: { view: string }) {
   const { user } = useAuth();
   const title = { trilhas: "Trilhas", programas: "Explore o clube", agenda: "Seu mês de relance", biblia: "Bíblia em 365 dias", fase: "Minha fase" }[view] || "Trilhas";
   return <div className="home-tab-view px-4 py-4 sm:px-5 space-y-4">
-    <header><p className="eyebrow">Gloow Up Club</p><h1 className="font-display text-2xl mt-1">{title}</h1></header>
+    {view !== "agenda" && <header><p className="eyebrow">Gloow Up Club</p><h1 className="font-display text-2xl mt-1">{title}</h1></header>}
     {view === "agenda" ? <MonthlyCalendar /> : view === "biblia" ? <BibleEntry /> : view === "fase" ? <>
       <HormonalPhaseSuggestion cardOnly />
       <div className="grid grid-cols-2 gap-2.5">{phaseLinks.map(({ icon: Icon, label, to, sub }) => <Button key={to} asChild variant="ghost" className="phase-shortcut ed-card min-h-[92px] h-auto whitespace-normal justify-start p-3 rounded-xl"><Link to={to}><span className="flex flex-col items-start gap-1.5"><Icon className="text-primary" /><span className="text-sm font-semibold">{label}</span><span className="text-xs text-muted-foreground font-normal">{sub}</span></span></Link></Button>)}</div>
